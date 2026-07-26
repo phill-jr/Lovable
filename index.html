@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estrutura de Mídia — Igreja Embaixada</title>
+<style>
+  :root{
+    --ink:#151310;
+    --ink-soft:#5b544c;
+    --paper:#f7f4ef;
+    --card:#fffdfa;
+    --line:#e2dcd2;
+    --accent:#8a6a2f;
+    --accent-soft:#f0e7d6;
+    --max:1080px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#f2ede5;
+      --ink-soft:#a89f93;
+      --paper:#14120f;
+      --card:#1d1a16;
+      --line:#312c25;
+      --accent:#d6ae63;
+      --accent-soft:#2a2318;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* ---- capa ---- */
+  header{
+    padding:88px 0 72px;
+    border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(120% 90% at 100% 0%, var(--accent-soft) 0%, transparent 60%);
+  }
+  .eyebrow{
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;margin:0 0 20px;
+  }
+  h1{
+    font-size:clamp(34px,6vw,60px);line-height:1.05;margin:0 0 24px;
+    font-weight:700;letter-spacing:-.02em;max-width:15ch;
+  }
+  .lead{font-size:clamp(17px,2.2vw,20px);color:var(--ink-soft);max-width:62ch;margin:0}
+  .logline{
+    margin:36px 0 0;padding:20px 24px;border-left:3px solid var(--accent);
+    background:var(--card);border-radius:0 10px 10px 0;
+    font-size:15px;color:var(--ink-soft);max-width:70ch;
+  }
+  .logline b{color:var(--ink);font-weight:600}
+
+  section{padding:72px 0;border-bottom:1px solid var(--line)}
+  h2{
+    font-size:13px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 32px;font-weight:600;
+  }
+
+  /* ---- pilares ---- */
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(268px,1fr))}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:26px 24px;display:flex;flex-direction:column;
+  }
+  .num{
+    font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--accent);
+    background:var(--accent-soft);border-radius:99px;
+    width:26px;height:26px;display:grid;place-items:center;margin-bottom:16px;
+  }
+  .card h3{margin:0 0 10px;font-size:19px;letter-spacing:-.01em}
+  .card p{margin:0 0 18px;color:var(--ink-soft);font-size:15px;flex:1}
+  .meta{
+    display:flex;flex-wrap:wrap;gap:8px;
+    font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:14px;
+  }
+  .meta span{white-space:nowrap}
+  .meta span+span:before{content:"·";margin-right:8px;color:var(--line)}
+
+  /* ---- fluxo ---- */
+  .flow{display:grid;gap:0;max-width:760px}
+  .step{
+    display:grid;grid-template-columns:132px 1fr;gap:24px;align-items:baseline;
+    padding:22px 0;border-top:1px solid var(--line);
+  }
+  .step:first-child{border-top:0}
+  .step .who{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    font-weight:700;color:var(--accent);
+  }
+  .step .what{margin:0;color:var(--ink-soft)}
+  .step .what b{color:var(--ink);font-weight:600}
+  .loop{
+    margin-top:28px;padding:18px 22px;border:1px dashed var(--line);
+    border-radius:12px;font-size:14.5px;color:var(--ink-soft);max-width:760px;
+  }
+
+  /* ---- agenda ---- */
+  .weeks{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .week{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .week h4{
+    margin:0 0 4px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  }
+  .week .title{font-size:17px;font-weight:600;margin:0 0 14px}
+  .week ul{margin:0;padding-left:18px;color:var(--ink-soft);font-size:14.5px}
+  .week li{margin-bottom:6px}
+
+  /* ---- pauta ---- */
+  ol.pauta{
+    margin:0;padding:0;list-style:none;counter-reset:q;
+    columns:2;column-gap:48px;
+  }
+  ol.pauta li{
+    counter-increment:q;break-inside:avoid;
+    padding:12px 0 12px 40px;position:relative;color:var(--ink-soft);
+    border-bottom:1px solid var(--line);
+  }
+  ol.pauta li:before{
+    content:counter(q,decimal-leading-zero);
+    position:absolute;left:0;top:12px;
+    font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.05em;
+  }
+  @media (max-width:640px){ ol.pauta{columns:1} .step{grid-template-columns:1fr;gap:6px} }
+
+  footer{padding:56px 0 72px;color:var(--ink-soft);font-size:14px}
+  footer p{margin:0 0 8px;max-width:70ch}
+  code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;
+    background:var(--accent-soft);padding:2px 6px;border-radius:5px;color:var(--ink);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Igreja Embaixada</p>
+    <h1>Estrutura de Mídia</h1>
+    <p class="lead">
+      Um modelo de operação para que a comunicação da igreja deixe de trabalhar
+      de forma reativa e passe a trabalhar de forma planejada.
+    </p>
+    <p class="logline">
+      A igreja define a <b>direção</b> → a gestão organiza as <b>prioridades</b> →
+      a mídia transforma em <b>estratégia</b> → a produção <b>executa</b> →
+      os líderes <b>alimentam</b> a comunicação → e tudo isso gera uma presença
+      digital consistente, alinhada e intencional.
+    </p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Os sete pilares</h2>
+    <div class="grid">
+
+      <article class="card">
+        <div class="num">1</div>
+        <h3>Palavra do mês</h3>
+        <p>
+          O Pastor define previamente a direção espiritual e a mensagem central
+          do mês: tema, versículo-chave, direcionamento da série, temas das
+          pregações, frases principais, datas e cultos especiais.
+        </p>
+        <div class="meta"><span>Pastor</span><span>até o dia 20</span></div>
+      </article>
+
+      <article class="card">
+        <div class="num">2</div>
+        <h3>Calendário de campanhas</h3>
+        <p>
+          Todas as campanhas e ações do mês definidas de uma vez — cultos da
+          família, campanhas de oração, conferências, ações sociais, evangelismo.
+          Cada uma com Objetivo → Público → Mensagem → Período → Formatos →
+          Responsável.
+        </p>
+        <div class="meta"><span>Gestão</span><span>até o dia 22</span></div>
+      </article>
+
+      <article class="card">
+        <div class="num">3</div>
+        <h3>Visão de conteúdo do mês</h3>
+        <p>
+          O calendário editorial: conteúdos de conexão, Palavra, cortes de
+          pregação, reels, stories, carrosséis, convites, testemunhos,
+          bastidores, ministérios, institucional e campanhas — cada item com
+          origem de material e responsável.
+        </p>
+        <div class="meta"><span>Mídia</span><span>até o dia 25</span></div>
+      </article>
+
+      <article class="card">
+        <div class="num">4</div>
+        <h3>Agenda de gravação mensal</h3>
+        <p>
+          Quatro diárias já marcadas no início do mês, para que a equipe de
+          gravação reserve as datas com antecedência. Sem correria e sem
+          gravação de última hora.
+        </p>
+        <div class="meta"><span>Produção</span><span>até o dia 28</span></div>
+      </article>
+
+      <article class="card">
+        <div class="num">5</div>
+        <h3>Grupo geral de comunicação</h3>
+        <p>
+          Um canal central com Pastor, liderança, gestão, mídia e líderes de
+          ministérios. É por ali que chegam fotos, vídeos, testemunhos,
+          informações de eventos, bastidores e ideias de conteúdo.
+        </p>
+        <div class="meta"><span>Todos</span><span>contínuo</span></div>
+      </article>
+
+      <article class="card">
+        <div class="num">6</div>
+        <h3>Fluxo ideal da operação</h3>
+        <p>
+          Cada elo com uma entrega clara — e o ciclo se fechando no registro de
+          resultados, que alimenta o planejamento do mês seguinte.
+        </p>
+        <div class="meta"><span>Todos</span><span>contínuo</span></div>
+      </article>
+
+      <article class="card">
+        <div class="num">7</div>
+        <h3>Reunião mensal de alinhamento</h3>
+        <p>
+          De 30 a 60 minutos, sempre antes do mês começar. Dez perguntas que
+          transformam direção pastoral em calendário, gravação e publicação.
+        </p>
+        <div class="meta"><span>Gestão + Mídia</span><span>última semana</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Fluxo ideal da operação</h2>
+    <div class="flow">
+      <div class="step">
+        <div class="who">Pastor</div>
+        <p class="what">Define a <b>Palavra</b> e o direcionamento do mês.</p>
+      </div>
+      <div class="step">
+        <div class="who">Gestão</div>
+        <p class="what">Define <b>campanhas, eventos e prioridades</b>.</p>
+      </div>
+      <div class="step">
+        <div class="who">Mídia</div>
+        <p class="what">Transforma tudo em <b>calendário e estratégia de conteúdo</b>.</p>
+      </div>
+      <div class="step">
+        <div class="who">Produção</div>
+        <p class="what">Cria a <b>agenda de gravação</b> e produção.</p>
+      </div>
+      <div class="step">
+        <div class="who">Líderes</div>
+        <p class="what">Alimentam o grupo com <b>informações e materiais</b>.</p>
+      </div>
+      <div class="step">
+        <div class="who">Mídia</div>
+        <p class="what">Produz, publica, acompanha e <b>registra os resultados</b>.</p>
+      </div>
+    </div>
+    <p class="loop">
+      O último passo fecha o ciclo: os resultados registrados abrem a reunião do
+      mês seguinte. Sem esse retorno, a estrutura roda organizada — mas nenhum
+      mês fica melhor que o anterior.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Agenda de gravação</h2>
+    <div class="weeks">
+      <div class="week">
+        <h4>Semana 1</h4>
+        <p class="title">Base do mês</p>
+        <ul>
+          <li>Palavra do mês</li>
+          <li>Conteúdos com o Pastor</li>
+          <li>Convites</li>
+          <li>Institucionais</li>
+        </ul>
+      </div>
+      <div class="week">
+        <h4>Semana 2</h4>
+        <p class="title">Campanhas e pessoas</p>
+        <ul>
+          <li>Campanhas do mês</li>
+          <li>Conteúdos dos ministérios</li>
+          <li>Testemunhos</li>
+        </ul>
+      </div>
+      <div class="week">
+        <h4>Semana 3</h4>
+        <p class="title">Conexão e o que vem</p>
+        <ul>
+          <li>Conteúdos de conexão</li>
+          <li>Próximos eventos</li>
+        </ul>
+      </div>
+      <div class="week">
+        <h4>Semana 4</h4>
+        <p class="title">Antecipação</p>
+        <ul>
+          <li>Conteúdos do mês seguinte</li>
+          <li>Captação de material adicional</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Pauta da reunião mensal</h2>
+    <ol class="pauta">
+      <li>Qual é a Palavra e o direcionamento do mês?</li>
+      <li>Quais são as campanhas?</li>
+      <li>Quais são os eventos?</li>
+      <li>Quais são as prioridades da igreja?</li>
+      <li>Quais conteúdos precisam ser produzidos?</li>
+      <li>Quem precisa aparecer nas gravações?</li>
+      <li>Qual será a agenda de gravação?</li>
+      <li>Quais materiais cada ministério precisa enviar?</li>
+      <li>Quais são as datas de publicação?</li>
+      <li>O que precisa estar pronto antes do início do mês?</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>
+      O objetivo não é criar burocracia. É garantir que todo conteúdo publicado
+      tenha propósito e conexão com o que a igreja está vivendo naquele momento.
+    </p>
+    <p>
+      Documentação completa em <code>docs/</code> · templates prontos para
+      preencher em <code>templates/</code>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
