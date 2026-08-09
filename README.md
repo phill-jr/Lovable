@@ -7,12 +7,12 @@ A lógica é simples:
 
 > A igreja define a direção → a gestão organiza as prioridades → a mídia
 > transforma em estratégia → a produção executa → os líderes alimentam a
-> comunicação → e tudo isso gera uma presença digital consistente, alinhada e
-> intencional.
+> comunicação → a casa é avisada antes do público → e tudo isso gera uma
+> presença digital consistente, alinhada e intencional.
 
 ---
 
-## Os 8 pilares
+## Os 10 pilares
 
 | # | Pilar | Quem conduz | Quando acontece |
 |---|-------|-------------|-----------------|
@@ -24,6 +24,8 @@ A lógica é simples:
 | 6 | [Fluxo ideal da operação](docs/06-fluxo-da-operacao.md) | Todos | Contínuo |
 | 7 | [Reunião mensal de alinhamento](docs/07-reuniao-de-alinhamento.md) | Gestão + Mídia | Última semana do mês |
 | 8 | [Acordo de comunicação — 4 conteúdos/semana](docs/08-acordo-de-comunicacao.md) | Igreja + Mídia | Contínuo |
+| 9 | [Lançamento interno — a igreja sabe primeiro](docs/09-lancamento-interno.md) | Gestão + Líderes | Antes de cada lançamento |
+| 10 | [Mobilização digital](docs/10-mobilizacao-digital.md) | Líderes + Membros | Contínuo |
 
 > As datas da tabela são uma sugestão de calibragem para o mês fechar pronto
 > antes de começar. Ajuste ao ritmo real da igreja, mas mantenha a ordem: nenhum
@@ -42,6 +44,8 @@ Cada template é para ser copiado e preenchido a cada mês ou a cada campanha:
 - [`templates/briefing-de-campanha.md`](templates/briefing-de-campanha.md) — Objetivo → Público → Mensagem → Período → Formatos → Responsável
 - [`templates/calendario-editorial.md`](templates/calendario-editorial.md) — o mês inteiro de publicações
 - [`templates/agenda-de-gravacao.md`](templates/agenda-de-gravacao.md) — as 4 semanas de captação
+- [`templates/kit-de-lancamento.md`](templates/kit-de-lancamento.md) — o que cada líder recebe antes de um lançamento
+- [`templates/mapa-de-grupos.md`](templates/mapa-de-grupos.md) — GRs, ministérios, rodízio de destaque e padrões de marcação
 - [`templates/checklist-de-fechamento.md`](templates/checklist-de-fechamento.md) — o que precisa estar pronto antes do mês começar
 
 ---
