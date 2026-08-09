@@ -19,15 +19,30 @@
 | 3 | Convites de culto | | | ( ) | ( ) |
 | 4 | Conteúdos institucionais | | | ( ) | ( ) |
 
-## Semana 2 — Campanhas e pessoas
+## Semana 2 — Servos e campanhas
 
 **Data:** ____ / ____   **Horário:** ____ às ____   **Local:** ______________
 
 | # | O que gravar | Quem aparece | Formato | Roteiro pronto? | Captado? |
 |---|---|---|---|---|---|
-| 1 | Campanhas do mês | | | ( ) | ( ) |
-| 2 | Conteúdos dos ministérios | | | ( ) | ( ) |
-| 3 | Testemunhos | | | ( ) | ( ) |
+| 1 | Blocos dos servos | ver lista abaixo | vertical | ( ) | ( ) |
+| 2 | Campanhas do mês | | | ( ) | ( ) |
+| 3 | Conteúdos dos ministérios | | | ( ) | ( ) |
+| 4 | Testemunhos | | | ( ) | ( ) |
+
+**Lista de servos da diária** — confirmar até três dias antes:
+
+| Servo | Ministério | Horário | Confirmado? | Gravou? |
+|---|---|---|---|---|
+| | | ____h | ( ) | ( ) |
+| | | ____h | ( ) | ( ) |
+| | | ____h | ( ) | ( ) |
+| | | ____h | ( ) | ( ) |
+| | | ____h | ( ) | ( ) |
+| | | ____h | ( ) | ( ) |
+
+Cada servo grava o mesmo bloco curto: quem é · o que faz na igreja · por que
+serve · um convite.
 
 ## Semana 3 — Conexão e o que vem
 

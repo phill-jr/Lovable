@@ -12,7 +12,7 @@ A lógica é simples:
 
 ---
 
-## Os 7 pilares
+## Os 8 pilares
 
 | # | Pilar | Quem conduz | Quando acontece |
 |---|-------|-------------|-----------------|
@@ -23,6 +23,7 @@ A lógica é simples:
 | 5 | [Grupo geral de comunicação](docs/05-grupo-de-comunicacao.md) | Mídia + Líderes | Contínuo |
 | 6 | [Fluxo ideal da operação](docs/06-fluxo-da-operacao.md) | Todos | Contínuo |
 | 7 | [Reunião mensal de alinhamento](docs/07-reuniao-de-alinhamento.md) | Gestão + Mídia | Última semana do mês |
+| 8 | [Acordo de comunicação — 4 conteúdos/semana](docs/08-acordo-de-comunicacao.md) | Igreja + Mídia | Contínuo |
 
 > As datas da tabela são uma sugestão de calibragem para o mês fechar pronto
 > antes de começar. Ajuste ao ritmo real da igreja, mas mantenha a ordem: nenhum
@@ -34,6 +35,8 @@ A lógica é simples:
 
 Cada template é para ser copiado e preenchido a cada mês ou a cada campanha:
 
+- [`templates/datas-comemorativas.md`](templates/datas-comemorativas.md) — a agenda anual de datas
+- [`templates/palavra-do-culto.md`](templates/palavra-do-culto.md) — o envio semanal do preletor, até 72h antes do culto
 - [`templates/pauta-reuniao-mensal.md`](templates/pauta-reuniao-mensal.md) — as 10 perguntas da reunião de alinhamento
 - [`templates/direcionamento-do-mes.md`](templates/direcionamento-do-mes.md) — o que o Pastor entrega para a mídia
 - [`templates/briefing-de-campanha.md`](templates/briefing-de-campanha.md) — Objetivo → Público → Mensagem → Período → Formatos → Responsável

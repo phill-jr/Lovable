@@ -131,6 +131,24 @@
   }
   @media (max-width:640px){ ol.pauta{columns:1} .step{grid-template-columns:1fr;gap:6px} }
 
+  /* ---- tabelas ---- */
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px}
+  caption{
+    text-align:left;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);padding-bottom:14px;font-weight:600;
+  }
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+  td{color:var(--ink-soft)}
+  td b{color:var(--ink);font-weight:600}
+  .intro{color:var(--ink-soft);max-width:70ch;margin:0 0 32px}
+  .intro b{color:var(--ink);font-weight:600}
+  .subhead{
+    margin:48px 0 18px;font-size:15px;font-weight:600;color:var(--ink);
+    letter-spacing:-.01em;
+  }
+
   footer{padding:56px 0 72px;color:var(--ink-soft);font-size:14px}
   footer p{margin:0 0 8px;max-width:70ch}
   code{
@@ -160,7 +178,7 @@
 
 <section>
   <div class="wrap">
-    <h2>Os sete pilares</h2>
+    <h2>Os oito pilares</h2>
     <div class="grid">
 
       <article class="card">
@@ -240,6 +258,17 @@
         <div class="meta"><span>Gestão + Mídia</span><span>última semana</span></div>
       </article>
 
+      <article class="card">
+        <div class="num">8</div>
+        <h3>Acordo de comunicação</h3>
+        <p>
+          O combinado que sustenta os 4 conteúdos por semana: cinco entradas
+          fixas de informação, prazos mínimos de solicitação e uma grade
+          semanal já definida.
+        </p>
+        <div class="meta"><span>Igreja + Mídia</span><span>contínuo</span></div>
+      </article>
+
     </div>
   </div>
 </section>
@@ -297,8 +326,9 @@
       </div>
       <div class="week">
         <h4>Semana 2</h4>
-        <p class="title">Campanhas e pessoas</p>
+        <p class="title">Servos e campanhas</p>
         <ul>
+          <li>Diária com os servos</li>
           <li>Campanhas do mês</li>
           <li>Conteúdos dos ministérios</li>
           <li>Testemunhos</li>
@@ -321,6 +351,110 @@
         </ul>
       </div>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Como a igreja nos comunica</h2>
+    <p class="intro">
+      A entrega é de <b>4 conteúdos por semana — 16 por mês</b>. Conteúdo não
+      nasce do zero toda semana: ele nasce do que a igreja está vivendo. Por isso
+      o acordo é simples — a igreja entrega <b>informação com antecedência</b>,
+      nós entregamos <b>conteúdo com consistência</b>.
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <caption>A grade fixa da semana</caption>
+        <thead>
+          <tr><th>Conteúdo</th><th>O que é</th><th>De onde vem</th><th>Quem alimenta</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Palavra</b></td>
+            <td>Corte ou desdobramento da pregação</td>
+            <td>Palavra do culto enviada antes</td>
+            <td>Pastor / preletor</td>
+          </tr>
+          <tr>
+            <td><b>Pessoas</b></td>
+            <td>Servo, ministério, testemunho, bastidor</td>
+            <td>Diária de gravação com os servos</td>
+            <td>Produção + líderes</td>
+          </tr>
+          <tr>
+            <td><b>Convite</b></td>
+            <td>Culto, evento, campanha, data comemorativa</td>
+            <td>Campanhas + datas comemorativas</td>
+            <td>Gestão</td>
+          </tr>
+          <tr>
+            <td><b>Institucional</b></td>
+            <td>Identidade da igreja, ensino curto, série</td>
+            <td>Diária de gravação com o Pastor</td>
+            <td>Pastor</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="subhead">As cinco entradas de comunicação</p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>Entrada</th><th>O que a igreja envia</th><th>Frequência</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Datas comemorativas</b></td>
+            <td>Calendário da igreja, datas gerais e datas dos ministérios</td>
+            <td>Anual, revisada todo mês</td>
+          </tr>
+          <tr>
+            <td><b>Agenda de gravação</b></td>
+            <td>Diárias do mês com data, local e quem precisa estar</td>
+            <td>Até o dia 28 do mês anterior</td>
+          </tr>
+          <tr>
+            <td><b>Diária dos servos</b></td>
+            <td>Lista confirmada de quem vai gravar</td>
+            <td>Semana 2 de cada mês</td>
+          </tr>
+          <tr>
+            <td><b>Palavra do culto</b></td>
+            <td>Tema, texto-base, frases-chave e o convite do culto</td>
+            <td>Até 72h antes de cada culto</td>
+          </tr>
+          <tr>
+            <td><b>Grupo de mídia</b></td>
+            <td>Fotos, vídeos, testemunhos, avisos e ideias</td>
+            <td>Contínuo</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="subhead">Prazos mínimos de solicitação</p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>Tipo de pedido</th><th>Antecedência mínima</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Card ou post de aviso</td><td>3 dias</td></tr>
+          <tr><td>Reels ou vídeo editado</td><td>5 dias</td></tr>
+          <tr><td>Campanha (série de peças)</td><td>15 dias</td></tr>
+          <tr><td>Cobertura de evento presencial</td><td>avisar com 7 dias</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="loop">
+      O que chega fora do prazo vira story simples ou entra no mês seguinte.
+      Não é rigidez: é o que protege os quatro conteúdos que já estavam
+      programados para aquela semana.
+    </p>
   </div>
 </section>
 
