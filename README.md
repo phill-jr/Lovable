@@ -56,6 +56,16 @@ Cada template é para ser copiado e preenchido a cada mês ou a cada campanha:
 Pastor, à gestão e aos líderes. Abra o arquivo direto no navegador — não precisa
 de instalação, servidor ou internet.
 
+[`Estrutura-de-Midia-Igreja-Embaixada.pdf`](Estrutura-de-Midia-Igreja-Embaixada.pdf)
+é a mesma apresentação em PDF, para ler no celular ou mandar por mensagem.
+
+O PDF é gerado a partir do `index.html` — depois de mexer na página, refaça com:
+
+```bash
+chrome --headless --no-pdf-header-footer \
+  --print-to-pdf=Estrutura-de-Midia-Igreja-Embaixada.pdf index.html
+```
+
 ---
 
 ## Como usar este repositório na prática
