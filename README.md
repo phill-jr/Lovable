@@ -43,6 +43,22 @@ Cada template é para ser copiado e preenchido a cada mês ou a cada campanha:
 
 ---
 
+## Documento completo
+
+A estrutura inteira — os sete pilares mais os seis formulários — está reunida em
+um único documento de 30 páginas, pronto para imprimir ou enviar à liderança:
+
+- [`documento/Estrutura-de-Midia-Igreja-Embaixada.pdf`](documento/Estrutura-de-Midia-Igreja-Embaixada.pdf) — para ler e imprimir
+- [`documento/Estrutura-de-Midia-Igreja-Embaixada.docx`](documento/Estrutura-de-Midia-Igreja-Embaixada.docx) — para editar no Word
+
+O documento é gerado por [`documento/gerar-documento.js`](documento/gerar-documento.js).
+Para refazê-lo depois de alterar o conteúdo:
+
+```bash
+npm install docx
+node documento/gerar-documento.js documento/Estrutura-de-Midia-Igreja-Embaixada.docx
+```
+
 ## Apresentação
 
 [`index.html`](index.html) é uma página única para apresentar a estrutura ao
