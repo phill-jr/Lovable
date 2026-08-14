@@ -1,9 +1,20 @@
 # 6. Modelo de dados
 
-> **Status: aplicado no banco do site de gestão.** As tabelas, políticas e
-> funções descritas abaixo já existem no Supabase do projeto.
+> **Atenção — este schema foi aplicado no projeto Supabase errado.**
+>
+> As tabelas, políticas e funções descritas abaixo existem no projeto
+> `nnwstrcwfkdqkrubkhpn`, que é um banco de quadros de trabalho (tabelas `tr_*`).
+> O site de gestão da MasterInfo usa outro projeto — `ivkmsrypetpcmaatbvtx`, o
+> que está no `config.js` do app — e lá o módulo **ainda não existe**.
+>
+> O desenho continua valendo como referência, mas ele foi feito em cima de
+> `tr_perfis` e `tr_e_admin()`, que não existem no banco do app. A versão que
+> vale para o sistema de gestão está em
+> **`sql/vendedores-01-dicionario.sql`**, no repositório `masterinfo-gestao`:
+> referencia `usuarios`, e não `auth.users`, e segue as políticas de RLS das
+> outras tabelas de empresa daquele banco.
 
-## O que já existia
+## O que já existia no projeto `nnwstrcwfkdqkrubkhpn`
 
 O site roda em Supabase (Postgres) com o módulo de quadros de trabalho, todo
 com RLS ligada:
@@ -104,9 +115,14 @@ base da IA até o dono revisar e publicar.
 
 ## O que falta
 
-O banco está pronto; o que falta é a interface e a indexação:
-
-1. Telas no app (Lovable): dicionário, prova, revisão, painel.
-2. Edge function da IA: gerar embeddings, indexar conteúdo publicado, responder
-   com citação de fonte.
-3. Conteúdo: 40 verbetes, 60 questões e 30 experiências ([fases](07-fases-de-entrega.md)).
+1. **Refazer o schema no banco certo** (`ivkmsrypetpcmaatbvtx`), adaptado às
+   convenções do app: identidade em `usuarios`, sem `tr_e_admin()`. O bloco do
+   dicionário já está pronto em `sql/vendedores-01-dicionario.sql`, no
+   repositório `masterinfo-gestao`; falta o mesmo para avaliações, experiências
+   e IA.
+2. **Telas no app.** A do dicionário já existe (`R.dicionario`); faltam prova,
+   revisão e painel.
+3. **Edge function da IA:** gerar embeddings, indexar conteúdo publicado e
+   responder com citação de fonte.
+4. **Conteúdo:** 40 verbetes, 60 questões e 30 experiências
+   ([fases](07-fases-de-entrega.md)).
