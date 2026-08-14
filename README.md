@@ -78,3 +78,12 @@ de instalação, servidor ou internet.
 
 O objetivo não é criar burocracia. É garantir que todo conteúdo publicado tenha
 propósito e conexão com o que a igreja está vivendo naquele momento.
+
+---
+
+## Outros planos neste repositório
+
+- [`vendedores/`](vendedores/README.md) — plano de implementação do módulo de
+  vendedores no site de gestão da MasterInfo Internet: dicionário de termos
+  internos, trilha de onboarding, avaliações por eixo, IA interna e painel de
+  dados.
