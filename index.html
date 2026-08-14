@@ -131,11 +131,61 @@
   }
   @media (max-width:640px){ ol.pauta{columns:1} .step{grid-template-columns:1fr;gap:6px} }
 
+  /* ---- tabelas ---- */
+  .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:14.5px}
+  caption{
+    text-align:left;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);padding-bottom:14px;font-weight:600;
+  }
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+  td{color:var(--ink-soft)}
+  td b{color:var(--ink);font-weight:600}
+  .intro{color:var(--ink-soft);max-width:70ch;margin:0 0 32px}
+  .intro b{color:var(--ink);font-weight:600}
+  .subhead{
+    margin:48px 0 18px;font-size:15px;font-weight:600;color:var(--ink);
+    letter-spacing:-.01em;
+  }
+
   footer{padding:56px 0 72px;color:var(--ink-soft);font-size:14px}
   footer p{margin:0 0 8px;max-width:70ch}
   code{
     font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;
     background:var(--accent-soft);padding:2px 6px;border-radius:5px;color:var(--ink);
+  }
+
+  /* ---- impressão / PDF ---- */
+  @page{size:A4 portrait;margin:14mm 12mm}
+  @media print{
+    :root{
+      --ink:#151310;--ink-soft:#4d463e;--paper:#fff;--card:#fff;
+      --line:#ded7cc;--accent:#7c5f28;--accent-soft:#f2ead9;
+    }
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{font-size:11.5pt;line-height:1.5}
+    .wrap{padding:0;max-width:none}
+    header{padding:0 0 12mm;break-after:page}
+    h1{font-size:30pt;max-width:none}
+    .lead{font-size:12.5pt}
+    section{padding:9mm 0 3mm;border-bottom:1px solid var(--line)}
+    section:last-of-type{border-bottom:0}
+    h2{font-size:11pt;margin-bottom:6mm;break-after:avoid}
+    .grid,.weeks{gap:5mm}
+    .card,.week{break-inside:avoid;padding:5mm}
+    .card p{font-size:10.5pt}
+    .flow{max-width:none}
+    .step{break-inside:avoid;padding:3.5mm 0}
+    .loop,.logline{break-inside:avoid}
+    table{min-width:0;font-size:10pt}
+    .tablewrap{break-inside:avoid}
+    caption,thead{break-after:avoid}
+    tr,ol.pauta li{break-inside:avoid}
+    th,td{padding:2.5mm 3mm}
+    .subhead{margin-top:8mm;break-after:avoid}
+    .intro{max-width:none}
+    footer{padding:8mm 0 0;break-before:avoid}
   }
 </style>
 </head>
@@ -152,15 +202,16 @@
     <p class="logline">
       A igreja define a <b>direção</b> → a gestão organiza as <b>prioridades</b> →
       a mídia transforma em <b>estratégia</b> → a produção <b>executa</b> →
-      os líderes <b>alimentam</b> a comunicação → e tudo isso gera uma presença
-      digital consistente, alinhada e intencional.
+      os líderes <b>alimentam</b> a comunicação → a casa é avisada <b>antes do
+      público</b> → e tudo isso gera uma presença digital consistente, alinhada
+      e intencional.
     </p>
   </div>
 </header>
 
 <section>
   <div class="wrap">
-    <h2>Os sete pilares</h2>
+    <h2>Os dez pilares</h2>
     <div class="grid">
 
       <article class="card">
@@ -240,6 +291,39 @@
         <div class="meta"><span>Gestão + Mídia</span><span>última semana</span></div>
       </article>
 
+      <article class="card">
+        <div class="num">8</div>
+        <h3>Acordo de comunicação</h3>
+        <p>
+          O combinado que sustenta os 4 conteúdos por semana: cinco entradas
+          fixas de informação, prazos mínimos de solicitação e uma grade
+          semanal já definida.
+        </p>
+        <div class="meta"><span>Igreja + Mídia</span><span>contínuo</span></div>
+      </article>
+
+      <article class="card">
+        <div class="num">9</div>
+        <h3>Lançamento interno</h3>
+        <p>
+          Nada estreia no digital antes de a igreja ouvir. Púlpito, líderes, GRs
+          e impresso vêm primeiro — o Instagram é o empurrão final de uma coisa
+          que a casa já estava comentando.
+        </p>
+        <div class="meta"><span>Gestão + Líderes</span><span>a cada lançamento</span></div>
+      </article>
+
+      <article class="card">
+        <div class="num">10</div>
+        <h3>Mobilização digital</h3>
+        <p>
+          Os GRs, o Casais na Rocha e os ministérios divulgando a igreja: ponto
+          de foto, marcação, repost no mesmo dia e um rodízio de destaque para
+          cada grupo aparecer.
+        </p>
+        <div class="meta"><span>Líderes + Membros</span><span>contínuo</span></div>
+      </article>
+
     </div>
   </div>
 </section>
@@ -297,8 +381,9 @@
       </div>
       <div class="week">
         <h4>Semana 2</h4>
-        <p class="title">Campanhas e pessoas</p>
+        <p class="title">Servos e campanhas</p>
         <ul>
+          <li>Diária com os servos</li>
           <li>Campanhas do mês</li>
           <li>Conteúdos dos ministérios</li>
           <li>Testemunhos</li>
@@ -321,6 +406,216 @@
         </ul>
       </div>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Como a igreja nos comunica</h2>
+    <p class="intro">
+      A entrega é de <b>4 conteúdos por semana — 16 por mês</b>. Conteúdo não
+      nasce do zero toda semana: ele nasce do que a igreja está vivendo. Por isso
+      o acordo é simples — a igreja entrega <b>informação com antecedência</b>,
+      nós entregamos <b>conteúdo com consistência</b>.
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <caption>A grade fixa da semana</caption>
+        <thead>
+          <tr><th>Conteúdo</th><th>O que é</th><th>De onde vem</th><th>Quem alimenta</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Palavra</b></td>
+            <td>Corte ou desdobramento da pregação</td>
+            <td>Palavra do culto enviada antes</td>
+            <td>Pastor / preletor</td>
+          </tr>
+          <tr>
+            <td><b>Pessoas</b></td>
+            <td>Servo, ministério, testemunho, bastidor</td>
+            <td>Diária de gravação com os servos</td>
+            <td>Produção + líderes</td>
+          </tr>
+          <tr>
+            <td><b>Convite</b></td>
+            <td>Culto, evento, campanha, data comemorativa</td>
+            <td>Campanhas + datas comemorativas</td>
+            <td>Gestão</td>
+          </tr>
+          <tr>
+            <td><b>Institucional</b></td>
+            <td>Identidade da igreja, ensino curto, série</td>
+            <td>Diária de gravação com o Pastor</td>
+            <td>Pastor</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="subhead">As cinco entradas de comunicação</p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>Entrada</th><th>O que a igreja envia</th><th>Frequência</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Datas comemorativas</b></td>
+            <td>Calendário da igreja, datas gerais e datas dos ministérios</td>
+            <td>Anual, revisada todo mês</td>
+          </tr>
+          <tr>
+            <td><b>Agenda de gravação</b></td>
+            <td>Diárias do mês com data, local e quem precisa estar</td>
+            <td>Até o dia 28 do mês anterior</td>
+          </tr>
+          <tr>
+            <td><b>Diária dos servos</b></td>
+            <td>Lista confirmada de quem vai gravar</td>
+            <td>Semana 2 de cada mês</td>
+          </tr>
+          <tr>
+            <td><b>Palavra do culto</b></td>
+            <td>Tema, texto-base, frases-chave e o convite do culto</td>
+            <td>Até 72h antes de cada culto</td>
+          </tr>
+          <tr>
+            <td><b>Grupo de mídia</b></td>
+            <td>Fotos, vídeos, testemunhos, avisos e ideias</td>
+            <td>Contínuo</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="subhead">Prazos mínimos de solicitação</p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>Tipo de pedido</th><th>Antecedência mínima</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Card ou post de aviso</td><td>3 dias</td></tr>
+          <tr><td>Reels ou vídeo editado</td><td>5 dias</td></tr>
+          <tr><td>Campanha (série de peças)</td><td>15 dias</td></tr>
+          <tr><td>Cobertura de evento presencial</td><td>avisar com 7 dias</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="loop">
+      O que chega fora do prazo vira story simples ou entra no mês seguinte.
+      Não é rigidez: é o que protege os quatro conteúdos que já estavam
+      programados para aquela semana.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Antes do digital: a igreja sabe primeiro</h2>
+    <p class="intro">
+      Nenhum evento, campanha ou mudança de programação estreia no Instagram
+      antes de ser anunciado dentro da casa. O digital é o <b>último</b> passo do
+      lançamento, não o primeiro — quando a igreja já sabe, o post deixa de ser
+      um anúncio e vira o empurrão final de uma coisa que todo mundo já estava
+      comentando.
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <caption>A cascata de lançamento — contando a partir do dia da publicação (D)</caption>
+        <thead>
+          <tr><th>Etapa</th><th>Quando</th><th>Quem faz</th><th>Onde</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Decisão fechada</b></td><td>D-21</td><td>Pastor + gestão</td><td>Reunião</td></tr>
+          <tr><td><b>Líderes informados</b></td><td>D-14</td><td>Gestão</td><td>Grupo de líderes</td></tr>
+          <tr><td><b>Kit de lançamento</b></td><td>D-10</td><td>Mídia</td><td>Grupo de líderes</td></tr>
+          <tr><td><b>Anúncio no púlpito</b></td><td>D-7</td><td>Pastor</td><td>Culto</td></tr>
+          <tr><td><b>Aviso nos GRs</b></td><td>D-5 a D-3</td><td>Líderes de grupo</td><td>Encontro do grupo</td></tr>
+          <tr><td><b>Impresso e mural</b></td><td>D-3</td><td>Gestão</td><td>Igreja</td></tr>
+          <tr><td><b>Publicação no digital</b></td><td>D</td><td>Mídia</td><td>Instagram</td></tr>
+          <tr><td><b>Onda de engajamento</b></td><td>D + 1 hora</td><td>Líderes e membros</td><td>Stories e marcações</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="loop">
+      O canal mais forte da igreja não é o Instagram: é o líder de GR conversando
+      com oito pessoas que confiam nele. Todo lançamento entrega a esse líder um
+      kit pronto — o que é, quando, arte, texto para copiar e uma ação clara.
+      Líder que recebe kit divulga; líder que recebe só a informação esquece.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>A igreja divulgando a igreja</h2>
+    <p class="intro">
+      Um culto com duzentas pessoas presentes tem duzentos possíveis pontos de
+      divulgação — cada um falando para um círculo que o perfil da igreja nunca
+      alcança sozinho. O que trava isso é o pedido genérico:
+      <b>"divulguem aí" não gera ação</b>.
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <caption>O pedido precisa ser pequeno, específico e com hora marcada</caption>
+        <thead>
+          <tr><th>Não funciona</th><th>Funciona</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>"Sigam e divulguem a igreja"</td><td><b>"Poste um story do louvor hoje e marque a igreja"</b></td></tr>
+          <tr><td>"Compartilhem nossos posts"</td><td><b>"Saiu o post do encontro — compartilhe no seu story agora"</b></td></tr>
+          <tr><td>"Ajudem a engajar"</td><td><b>"Comente uma palavra no post de hoje"</b></td></tr>
+          <tr><td>"Tirem fotos"</td><td><b>"Foto no painel da saída, marcando a igreja"</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="subhead">As três rotinas fixas</p>
+    <div class="weeks">
+      <div class="week">
+        <h4>Todo culto</h4>
+        <p class="title">Foto e marcação</p>
+        <ul>
+          <li>Ponto de foto montado, com o @ visível</li>
+          <li>Voluntário convidando na saída</li>
+          <li>Lembrete do púlpito uma vez por mês</li>
+          <li>Repost dos stories no mesmo dia</li>
+        </ul>
+      </div>
+      <div class="week">
+        <h4>Todo lançamento</h4>
+        <p class="title">A primeira hora</p>
+        <ul>
+          <li>Link no grupo de líderes na hora da publicação</li>
+          <li>Uma ação só, bem definida</li>
+          <li>Só nos lançamentos — não em todo post</li>
+        </ul>
+      </div>
+      <div class="week">
+        <h4>Todo mês</h4>
+        <p class="title">Rodízio de destaque</p>
+        <ul>
+          <li>Um ou dois grupos no feed por mês</li>
+          <li>GR, Casais na Rocha, louvor, jovens, kids</li>
+          <li>Gravam na diária dos servos</li>
+          <li>O grupo inteiro compartilha quando sai</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="loop">
+      O repost no mesmo dia é o combustível de tudo: quem posta e é repostado
+      posta de novo; quem posta e nunca é visto não posta mais. E o rodízio
+      resolve dois problemas de uma vez — gera conteúdo de pessoas e cria
+      reciprocidade entre os grupos.
+    </p>
   </div>
 </section>
 

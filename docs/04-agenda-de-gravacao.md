@@ -14,10 +14,18 @@ datas no início do mês, evitando correria e gravações de última hora.
 - Gravação de convites
 - Gravação de conteúdos institucionais
 
-### Semana 2 — Campanhas e pessoas
+### Semana 2 — Servos e campanhas
+- **Diária com os servos da igreja** — líderes de ministério, louvor, recepção,
+  kids, diaconia e voluntários, todos no mesmo dia
 - Gravação de campanhas
 - Conteúdos dos ministérios
 - Testemunhos
+
+A diária dos servos é a única gravação do mês que depende de juntar muita gente.
+Por isso ela é **uma semana inteira reservada, executada em um único dia**: a
+lista de quem grava é confirmada até três dias antes, e cada pessoa grava um
+bloco curto — quem é, o que faz, por que serve e um convite. Uma diária bem
+feita abastece o conteúdo de pessoas do mês inteiro.
 
 ### Semana 3 — Conexão e o que vem
 - Gravação de conteúdos de conexão
