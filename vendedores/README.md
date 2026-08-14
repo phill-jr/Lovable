@@ -57,7 +57,7 @@ pessoa e passa a ser do processo, que é onde ele pode ser corrigido.
 Complementos técnicos:
 
 - [`06-modelo-de-dados.md`](06-modelo-de-dados.md) — tabelas, RLS e como o
-  módulo encaixa no que já existe no Supabase
+  módulo encaixa no que já existe no Supabase — **já aplicado no banco**
 - [`07-fases-de-entrega.md`](07-fases-de-entrega.md) — o que entra em cada
   fase e o critério de pronto de cada uma
 

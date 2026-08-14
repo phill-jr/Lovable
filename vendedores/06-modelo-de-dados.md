@@ -1,245 +1,112 @@
 # 6. Modelo de dados
 
-> Como o módulo encaixa no banco que o site de gestão já usa, sem mexer no que
-> está funcionando.
+> **Status: aplicado no banco do site de gestão.** As tabelas, políticas e
+> funções descritas abaixo já existem no Supabase do projeto.
 
-## O que já existe
+## O que já existia
 
-O site roda em Supabase (Postgres) com um workspace e um conjunto de tabelas de
-quadro de trabalho, todas com RLS ligada:
+O site roda em Supabase (Postgres) com o módulo de quadros de trabalho, todo
+com RLS ligada:
 
 ```
-workspace
-tr_perfis · tr_membros
-tr_quadros · tr_colunas · tr_cards
-tr_etiquetas · tr_card_etiquetas · tr_card_membros
-tr_checklists · tr_checklist_itens
-tr_anexos · tr_comentarios · tr_observadores · tr_atividade · tr_ajustes
+workspace (id text, data jsonb)
+tr_perfis (id = auth.users.id, papel: admin | cliente)
+tr_quadros · tr_colunas · tr_cards · tr_membros
+tr_etiquetas · tr_checklists · tr_anexos · tr_comentarios · tr_atividade · tr_ajustes
 ```
 
-Duas decisões saem direto daí:
+Três coisas importantes saíram dessa leitura, e elas definem o desenho do módulo:
 
-1. **Prefixo próprio.** As tabelas novas usam `vd_` (vendedores), do mesmo jeito
-   que o módulo de quadros usa `tr_`. Nenhuma tabela existente é alterada.
-2. **Identidade reaproveitada.** O vendedor é um usuário que já existe em
-   `tr_perfis`; o módulo referencia esse perfil, não cria cadastro paralelo.
+1. **Não existe multi-tenant por workspace.** `workspace` é uma linha única de
+   configuração, não um separador de empresas. O isolamento real vem do papel do
+   usuário e do acesso ao quadro.
+2. **O controle de acesso é por função**, não por coluna: `tr_e_admin()`,
+   `tr_acesso_quadro(uuid)`, `tr_meu_card(uuid)`, `tr_compartilha(uuid)`.
+3. **A identidade já existe.** `tr_perfis.id` é o próprio `auth.users.id`. O
+   vendedor não ganha cadastro novo.
 
-> Antes de escrever a migração, confirme os nomes reais das colunas de
-> `workspace` e `tr_perfis` (chave primária e coluna de vínculo de workspace) —
-> o SQL abaixo assume `workspace(id)` e `tr_perfis(id)`.
+O módulo usa o prefixo `vd_`, do mesmo jeito que o de quadros usa `tr_`, e
+**nenhuma tabela existente foi alterada**.
 
-## Tabelas novas
+## O que foi criado
 
-### Dicionário
+| Tabela | Para que serve |
+|---|---|
+| `vd_termos` | Verbetes do Dicionário da Casa |
+| `vd_buscas_sem_resultado` | O que procuraram e não acharam — fila do que escrever |
+| `vd_avaliacoes` | Configuração de cada prova (nível, nº de questões, notas de corte) |
+| `vd_questoes` | Banco de questões, com eixo, explicação e gabarito |
+| `vd_tentativas` | Cada prova feita, com nota geral e por eixo |
+| `vd_respostas` | As questões sorteadas e o que a pessoa respondeu |
+| `vd_experiencias` | A experiência do dono: sinal → leitura → ação → se ignorar |
+| `vd_ia_trechos` | Base indexada da IA (embeddings) |
+| `vd_ia_perguntas` | Toda pergunta feita à IA, com fontes e 👍/👎 |
+| `vd_painel_eixos` (view) | Média por eixo e por safra de contratação |
 
-```sql
--- Verbetes do Dicionário da Casa
-create table vd_termos (
-  id             uuid primary key default gen_random_uuid(),
-  workspace_id   uuid not null references workspace(id) on delete cascade,
-  termo          text not null,
-  sinonimos      text[] not null default '{}',
-  categoria      text not null,           -- tecnico | produto | processo | comercial | cultura
-  nivel          text not null default 'basico',  -- basico | avancado
-  explicacao     text not null,
-  como_o_cliente_chama text,
-  como_explicar_ao_cliente text,
-  cuidado        text,
-  status         text not null default 'rascunho', -- rascunho | publicado | arquivado
-  responsavel_id uuid references tr_perfis(id),
-  revisado_em    timestamptz,
-  criado_em      timestamptz not null default now(),
-  atualizado_em  timestamptz not null default now()
-);
+Detalhes que valem registro:
 
--- Busca por termo e sinônimo, com tolerância a escrita errada
-create index vd_termos_busca_idx on vd_termos
-  using gin (to_tsvector('portuguese', termo || ' ' || coalesce(explicacao,'')));
-
--- O que as pessoas procuraram e não acharam
-create table vd_buscas_sem_resultado (
-  id           uuid primary key default gen_random_uuid(),
-  workspace_id uuid not null references workspace(id) on delete cascade,
-  perfil_id    uuid references tr_perfis(id),
-  texto        text not null,
-  criado_em    timestamptz not null default now()
-);
-```
-
-### Trilha
-
-Na fase 1 a trilha vive nos quadros existentes. Quando ganhar tela própria:
-
-```sql
-create table vd_trilhas (
-  id           uuid primary key default gen_random_uuid(),
-  workspace_id uuid not null references workspace(id) on delete cascade,
-  nome         text not null,
-  status       text not null default 'rascunho'
-);
-
-create table vd_trilha_etapas (
-  id         uuid primary key default gen_random_uuid(),
-  trilha_id  uuid not null references vd_trilhas(id) on delete cascade,
-  ordem      int  not null,
-  dia        int,
-  titulo     text not null,
-  conteudo   text,
-  tarefa     text,
-  comprovacao text
-);
-
-create table vd_trilha_progresso (
-  id            uuid primary key default gen_random_uuid(),
-  etapa_id      uuid not null references vd_trilha_etapas(id) on delete cascade,
-  perfil_id     uuid not null references tr_perfis(id) on delete cascade,
-  concluida_em  timestamptz,
-  comprovacao_url text,
-  unique (etapa_id, perfil_id)
-);
-```
-
-### Avaliações
-
-```sql
-create table vd_avaliacoes (
-  id           uuid primary key default gen_random_uuid(),
-  workspace_id uuid not null references workspace(id) on delete cascade,
-  nome         text not null,
-  nivel        text not null,            -- basico | avancado
-  qtd_questoes int  not null default 20,
-  minutos      int  not null default 20,
-  nota_minima  numeric not null default 70,
-  minimo_por_eixo numeric not null default 60,
-  status       text not null default 'rascunho'
-);
-
-create table vd_questoes (
-  id            uuid primary key default gen_random_uuid(),
-  workspace_id  uuid not null references workspace(id) on delete cascade,
-  eixo          text not null,           -- tecnico | vendas | cultura
-  nivel         text not null,           -- basico | avancado
-  tipo          text not null default 'objetiva', -- objetiva | aberta
-  enunciado     text not null,
-  alternativas  jsonb,                   -- [{ "id": "a", "texto": "..." }]
-  correta       text,                    -- id da alternativa (nunca exposta ao vendedor)
-  explicacao    text not null,
-  termo_id      uuid references vd_termos(id),
-  status        text not null default 'rascunho'
-);
-
-create table vd_tentativas (
-  id            uuid primary key default gen_random_uuid(),
-  avaliacao_id  uuid not null references vd_avaliacoes(id) on delete cascade,
-  perfil_id     uuid not null references tr_perfis(id) on delete cascade,
-  iniciada_em   timestamptz not null default now(),
-  enviada_em    timestamptz,
-  nota_geral    numeric,
-  nota_tecnico  numeric,
-  nota_vendas   numeric,
-  nota_cultura  numeric,
-  aprovado      boolean
-);
-
-create table vd_respostas (
-  id           uuid primary key default gen_random_uuid(),
-  tentativa_id uuid not null references vd_tentativas(id) on delete cascade,
-  questao_id   uuid not null references vd_questoes(id),
-  resposta     text,
-  correta      boolean,
-  pontos       numeric
-);
-```
-
-> **A correção acontece no servidor.** O gabarito (`vd_questoes.correta`) nunca
-> vai para o navegador durante a prova — a listagem de questões passa por uma
-> view/função que omite a coluna, e o envio é corrigido por uma função no banco
-> ou edge function. Sem isso, o gabarito é visível no DevTools em dois cliques.
-
-### IA interna
-
-```sql
-create extension if not exists vector;
-
--- Experiência do dono: sinal → leitura → ação → consequência
-create table vd_experiencias (
-  id            uuid primary key default gen_random_uuid(),
-  workspace_id  uuid not null references workspace(id) on delete cascade,
-  sinal         text not null,
-  leitura       text not null,
-  acao          text not null,
-  se_ignorar    text,
-  contexto      text,                    -- residencial | empresarial | retencao | ...
-  autor_id      uuid references tr_perfis(id),
-  status        text not null default 'rascunho'
-);
-
--- Base indexada da IA (só conteúdo publicado entra aqui)
-create table vd_ia_trechos (
-  id           uuid primary key default gen_random_uuid(),
-  workspace_id uuid not null references workspace(id) on delete cascade,
-  origem_tipo  text not null,            -- termo | etapa | questao | experiencia | documento
-  origem_id    uuid not null,
-  titulo       text,
-  conteudo     text not null,
-  embedding    vector(1536),
-  atualizado_em timestamptz not null default now()
-);
-
-create index vd_ia_trechos_emb_idx on vd_ia_trechos
-  using ivfflat (embedding vector_cosine_ops);
-
--- Histórico de perguntas: alimenta a fila de lacunas
-create table vd_ia_perguntas (
-  id            uuid primary key default gen_random_uuid(),
-  workspace_id  uuid not null references workspace(id) on delete cascade,
-  perfil_id     uuid references tr_perfis(id),
-  pergunta      text not null,
-  resposta      text,
-  fontes        jsonb,                   -- [{ "tipo": "termo", "id": "..." }]
-  respondida    boolean not null default false,
-  util          boolean,                 -- 👍 / 👎 do vendedor
-  criado_em     timestamptz not null default now()
-);
-```
+- `vd_termos` tem índice único por `lower(termo)`, índice trigram (`pg_trgm`)
+  para achar mesmo com escrita errada, e índice de busca textual em português.
+- `atualizado_em` é mantido por trigger (`vd_touch()`), sem depender do frontend.
+- `vd_ia_trechos.embedding` é `vector(1536)` com índice HNSW por cosseno.
+  **Se o modelo de embedding escolhido tiver outra dimensão, essa coluna precisa
+  ser recriada.**
 
 ## Segurança
 
-Regra geral, igual à das tabelas atuais: **RLS ligada em todas as tabelas novas**,
-com isolamento por workspace.
+RLS ligada nas dez tabelas, seguindo o mesmo padrão das `tr_*` — política de
+leitura para `authenticated` e política `ALL` para `tr_e_admin()`:
 
-```sql
-alter table vd_termos enable row level security;
--- repetir para todas as tabelas vd_*
-```
-
-Além do isolamento por workspace, três regras específicas:
-
-| Dado | Quem pode ler | Quem pode escrever |
+| Dado | Quem lê | Quem escreve |
 |---|---|---|
-| Verbetes publicados | Todo membro do workspace | Responsável e gestão |
-| `vd_questoes.correta` | Ninguém pelo cliente — só função no servidor | Gestão |
-| Tentativas e notas | A própria pessoa e a gestão | Servidor (correção) |
-| Perguntas à IA | A própria pessoa e a gestão | A própria pessoa |
+| Verbetes | Publicados: todo autenticado. Rascunhos: só admin | Admin |
+| Avaliações | Publicadas: todo autenticado | Admin |
+| **Questões (com gabarito)** | **Só admin** | Admin |
+| Tentativas e notas | A própria pessoa e o admin | As funções do servidor |
+| Experiências | Publicadas: todo autenticado | Admin |
+| Trechos da IA | Só admin (e a edge function, via `service_role`) | Admin |
+| Perguntas à IA | A própria pessoa e o admin | A própria pessoa |
 
-A chave de API do modelo de IA fica **na edge function**, nunca no frontend.
+### O gabarito não chega ao navegador
 
-## Sobre chamar a IA
+`vd_questoes` só é legível por admin. O vendedor nunca faz `select` na tabela —
+ele passa por cinco funções `security definer`, cada uma checando dono da
+tentativa e estado da prova:
 
-A chamada ao modelo acontece em uma edge function do Supabase, que:
+| Função | O que faz |
+|---|---|
+| `vd_iniciar_tentativa(avaliacao)` | Retoma a tentativa aberta ou cria uma nova, sorteando as questões de forma equilibrada entre os três eixos |
+| `vd_prova(tentativa)` | Devolve as questões **sem a coluna `correta`** |
+| `vd_responder(tentativa, questao, resposta)` | Grava uma resposta, só enquanto a prova está aberta |
+| `vd_enviar_tentativa(tentativa)` | Corrige, calcula nota geral e por eixo, aplica o piso por eixo e devolve o resultado |
+| `vd_revisao(tentativa)` | Revisão comentada — gabarito e explicação, só depois do envio |
 
-1. Recebe a pergunta e o usuário autenticado.
-2. Recupera os trechos do workspace dele (`vd_ia_trechos`).
-3. Monta o prompt com a instrução de responder **apenas** com esses trechos.
-4. Salva pergunta, resposta e fontes em `vd_ia_perguntas`.
+A regra de aprovação está dentro de `vd_enviar_tentativa`: passa quem atinge a
+nota mínima geral **e** não fica abaixo do piso em nenhum eixo. Não dá para
+burlar pelo frontend porque a conta é feita no banco.
 
-Se nenhum trecho passar do limite mínimo de similaridade, a função devolve o
-"não encontrei" **sem chamar o modelo** — mais barato e sem risco de invenção.
+### Busca da IA
 
-## Ordem de migração
+`vd_ia_buscar(embedding, limite, minimo)` devolve os trechos acima do limite de
+similaridade. Se não vier nenhum, a resposta é vazia — e a edge function
+responde "não encontrei" **sem chamar o modelo**. Mais barato, e sem risco de
+invenção.
 
-1. `vd_termos` + `vd_buscas_sem_resultado` → destrava o bloco 1
-2. `vd_questoes` + `vd_avaliacoes` + `vd_tentativas` + `vd_respostas` → bloco 3
-3. `vd_experiencias` → conteúdo começa a ser coletado em paralelo
-4. `vector` + `vd_ia_trechos` + `vd_ia_perguntas` → bloco 4
-5. `vd_trilhas` e derivadas → só quando a trilha sair dos quadros
+A chave de API do modelo fica na edge function, nunca no frontend.
+
+## Conteúdo inicial
+
+Foram criados **5 verbetes em rascunho** (Viabilidade, FTTH, ONU, Wi-Fi mesh,
+Upload x download) e **1 avaliação básica em rascunho**, como modelo de formato.
+
+Nada disso está publicado — ou seja, não aparece para o vendedor e não entra na
+base da IA até o dono revisar e publicar.
+
+## O que falta
+
+O banco está pronto; o que falta é a interface e a indexação:
+
+1. Telas no app (Lovable): dicionário, prova, revisão, painel.
+2. Edge function da IA: gerar embeddings, indexar conteúdo publicado, responder
+   com citação de fonte.
+3. Conteúdo: 40 verbetes, 60 questões e 30 experiências ([fases](07-fases-de-entrega.md)).
